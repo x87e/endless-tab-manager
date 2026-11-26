@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  offscreen-theme.html — an invisible helper page.
+
+  Chrome's background service worker cannot ask "is the system using a dark
+  theme?" because it has no window and therefore no `matchMedia`. Chrome's
+  answer to that is an "offscreen document": a hidden extension page created
+  by background.js with the MATCH_MEDIA reason. This page is never shown to
+  the user; its only job is to run offscreen-theme.js, which watches the
+  light/dark setting and tells background.js which toolbar icon to show.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <!-- "light dark" lets the page report the real system colour scheme. -->
+    <meta name="color-scheme" content="light dark">
+    <title>Endless Tab Manager theme watcher</title>
+  </head>
+  <body>
+    <!-- Extension pages may not contain inline scripts, so the logic lives in its own file. -->
+    <script src="offscreen-theme.js"></script>
+  </body>
+</html>

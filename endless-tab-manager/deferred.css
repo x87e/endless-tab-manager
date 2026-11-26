@@ -1,0 +1,126 @@
+/*
+  Colours for the "saved tab waiting" placeholder page. These match the softer
+  light (off-white) and dark (dark grey) palettes in wireframed.css, and keep
+  WCAG AA contrast for text. deferred.js sets data-theme="dark" when needed.
+*/
+
+/* Light palette: warm off-white page, charcoal text. */
+:root {
+  color-scheme: light;
+  /* The operating system's own interface font (Segoe UI on Windows), the same
+     stack as the side panel, so no font files are bundled. */
+  --font-ui: system-ui, "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  --page: #efeee9;
+  --surface: #e5e4de;
+  --text: #2a2c2b;
+  --muted: #525654;
+  --border: #7b7e7b;
+  --shadow: #c9c9c3;
+}
+
+/* Dark palette: dark grey page, soft off-white text. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #171918;
+  --surface: #242725;
+  --text: #e3e2dc;
+  --muted: #b4b7b1;
+  --border: #757b77;
+  --shadow: #141615;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  padding: 32px;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-ui);
+  place-items: center;
+}
+
+.deferred-card {
+  width: min(560px, 100%);
+  padding: 30px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.deferred-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+}
+
+.deferred-mark span {
+  position: absolute;
+  width: 21px;
+  height: 14px;
+  border: 1px solid var(--border);
+}
+
+.deferred-mark span:first-child {
+  top: 8px;
+  left: 8px;
+}
+
+.deferred-mark span:last-child {
+  right: 7px;
+  bottom: 7px;
+}
+
+.deferred-eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+#deferred-message {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+button {
+  margin-top: 24px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--text);
+  color: var(--page);
+  outline: none;
+}

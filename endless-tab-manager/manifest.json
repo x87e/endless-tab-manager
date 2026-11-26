@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Endless Tab Manager",
+  "version": "1.5.0",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png"
+    },
+  "description": "Turn endless tabs into an actionable to-do list. Save unlimited groups, track viewed tabs, remove duplicates, and review them at your own pace.",
+  "minimum_chrome_version": "141",
+  "permissions": [
+    "clipboardWrite",
+    "storage",
+    "tabs",
+    "sidePanel",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Endless Tab Manager"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

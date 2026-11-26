@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Endless Tab Manager</title>
+    <link rel="stylesheet" href="sidepanel.css">
+    <!-- <link rel="stylesheet" href="wireframed.css">-->
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand" aria-label="Endless Tab Manager">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>
+              <strong>Endless Tab Manager</strong>
+              <small id="summary-text">Loading your tabs…</small>
+            </span>
+          </div>
+          <div class="header-buttons">
+            <button id="undo-button" class="icon-button" type="button" title="Undo last change" aria-label="Undo last change" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M5 12h8a6 6 0 1 1 0 12" transform="translate(0 -3)"/></svg>
+            </button>
+            <button id="theme-button" class="icon-button theme-button" type="button" title="Switch theme" aria-label="Switch theme">
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.4A8.6 8.6 0 0 1 8.6 3.5 8.6 8.6 0 1 0 20.5 15.4Z"/></svg>
+            </button>
+            <button id="more-button" class="icon-button" type="button" title="More options" aria-label="More options" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="view-tabs" aria-label="Tab lists">
+          <button class="view-tab active" type="button" data-view="live" aria-current="page">Current <span id="live-count">0</span></button>
+          <button class="view-tab" type="button" data-view="saved">Saved <span id="saved-count">0</span></button>
+          <button class="view-tab" type="button" data-view="groups">Groups <span id="group-count">0</span></button>
+        </nav>
+      </header>
+
+      <div id="more-menu" class="menu more-menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-command="import">Import backup…</button>
+        <button type="button" role="menuitem" data-command="export">Export everything</button>
+        <button type="button" role="menuitem" data-command="auto-group">Auto-group saved tabs…</button>
+        <hr>
+        <button type="button" role="menuitem" data-command="history">History &amp; backups</button>
+        <button type="button" role="menuitem" data-command="settings">Settings</button>
+        <hr>
+        <button id="display-mode-command" type="button" role="menuitem" data-command="open-expanded">Open expanded view</button>
+        <hr>
+        <button class="close-menu-item" type="button" role="menuitem" data-command="close"><span aria-hidden="true">×</span>Close</button>
+      </div>
+
+      <section id="live-actions" class="primary-actions" aria-label="Current window actions">
+        <button id="save-session-button" class="button primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Save session
+        </button>
+        <button id="save-close-button" class="button secondary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M8 10v8M12 10v8M16 10v8M6 7l1 14h10l1-14"/></svg>
+          Save &amp; close
+        </button>
+      </section>
+
+      <section class="filters" aria-label="Find and order tabs">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span class="sr-only">Search tabs</span>
+          <input id="search-input" type="search" placeholder="Search titles, sites, notes…" autocomplete="off">
+        </label>
+        <div id="filter-row" class="filter-row">
+          <label class="select-wrap">
+            <span class="sr-only">Sort tabs</span>
+            <select id="sort-select">
+              <option value="initial">Initial Order</option>
+              <option value="title">Page Title</option>
+              <option value="domain">Website</option>
+              <option value="url">Full URL</option>
+              <option value="opened">Time Opened</option>
+              <option value="saved">Time Saved</option>
+            </select>
+          </label>
+          <button id="sort-direction-button" class="compact-button" type="button" title="Reverse order" aria-label="Reverse order">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M5 16l3 3 3-3M14 7h6M14 12h5M14 17h4"/></svg>
+          </button>
+          <label id="status-filter-wrap" class="select-wrap status-filter" hidden>
+            <span class="sr-only">Filter by status</span>
+            <select id="status-filter">
+              <option value="all">All Statuses</option>
+              <option value="todo">To Do</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
+        <div id="group-filter-chip" class="group-filter-chip" hidden>
+          <span id="group-filter-name"></span>
+          <button id="clear-group-filter" type="button" aria-label="Show all saved tabs">×</button>
+        </div>
+      </section>
+
+      <section id="selection-bar" class="selection-bar" aria-label="Selected tab actions" hidden>
+        <span><strong id="selection-count">0</strong> selected</span>
+        <div id="selection-actions"></div>
+        <button id="clear-selection-button" class="text-button" type="button">Deselect</button>
+      </section>
+
+      <main id="content" class="content" tabindex="-1">
+        <div id="loading-state" class="loading-state" aria-label="Loading">
+          <span></span><span></span><span></span>
+        </div>
+        <div id="item-list" class="item-list" aria-live="polite"></div>
+        <section id="empty-state" class="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h2 id="empty-title">Nothing Here Yet</h2>
+          <p id="empty-message"></p>
+          <button id="empty-action" class="button primary" type="button" hidden></button>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="footer-hint">Double-click a tab to open it</span>
+        <button id="select-all-button" class="text-button" type="button">Select all</button>
+      </footer>
+    </div>
+
+    <div id="context-menu" class="menu context-menu" role="menu" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+
+    <dialog id="prompt-dialog" class="dialog">
+      <form method="dialog" id="prompt-form">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="prompt-title">Name This Session</h2>
+            <p id="prompt-message"></p>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="Close" type="submit" formnovalidate>×</button>
+        </div>
+        <label class="field">
+          <span id="prompt-label">Name</span>
+          <input id="prompt-input" type="text" maxlength="100" required autocomplete="off">
+        </label>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit" formnovalidate>Cancel</button>
+          <button id="prompt-submit" class="button primary" value="default" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" class="dialog">
+      <form method="dialog" id="confirm-form">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="confirm-title">Are You Sure?</h2>
+            <p id="confirm-message"></p>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit">Cancel</button>
+          <button id="confirm-submit" class="button danger" value="default" type="submit">Continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="group-dialog" class="dialog">
+      <form method="dialog" id="group-form">
+        <div class="dialog-heading">
+          <div>
+            <h2>Add to a Group</h2>
+            <p>Choose an existing group or make a new one.</p>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <label class="field">
+          <span>Existing group</span>
+          <select id="group-select"></select>
+        </label>
+        <div class="or-divider"><span>Or</span></div>
+        <label class="field">
+          <span>New group name</span>
+          <input id="new-group-input" type="text" maxlength="100" placeholder="For example, Films to review" autocomplete="off">
+        </label>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit">Cancel</button>
+          <button class="button primary" value="default" type="submit">Add tabs</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="auto-dialog" class="dialog">
+      <form method="dialog" id="auto-form">
+        <div class="dialog-heading">
+          <div>
+            <h2>Automatically Group Tabs</h2>
+            <p id="auto-message">Create useful groups from all saved tabs.</p>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <div class="choice-list">
+          <label><input type="radio" name="auto-rule" value="domain" checked><span><strong>Website</strong><small>One group for each domain</small></span></label>
+          <label><input type="radio" name="auto-rule" value="alphabetical"><span><strong>Alphabetically</strong><small>Groups based on the first title letter</small></span></label>
+          <label><input type="radio" name="auto-rule" value="date"><span><strong>Date saved</strong><small>One group for each month</small></span></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit">Cancel</button>
+          <button class="button primary" value="default" type="submit">Create groups</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="import-dialog" class="dialog">
+      <form method="dialog" id="import-form">
+        <div class="dialog-heading">
+          <div>
+            <h2>Import Backup</h2>
+            <p id="import-summary"></p>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <div class="choice-list">
+          <label><input type="radio" name="import-mode" value="merge" checked><span><strong>Merge with my tabs</strong><small>Keep existing data and apply your duplicate setting</small></span></label>
+          <label><input type="radio" name="import-mode" value="replace"><span><strong>Replace everything</strong><small>Use only the data and settings in this backup</small></span></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit">Cancel</button>
+          <button class="button primary" value="default" type="submit">Import</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog" class="dialog settings-dialog">
+      <form method="dialog" id="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <h2>Settings</h2>
+            <p>Choose how tabs are saved, restored and displayed.</p>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <label class="field">
+          <span>Theme</span>
+          <select id="theme-select">
+            <option value="system">Match My Browser</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>When the same URL is saved or imported</span>
+          <select id="duplicate-select">
+            <option value="skip">Use the Existing Saved Tab</option>
+            <option value="replace">Update the Existing Saved Tab</option>
+            <option value="keep">Keep Both Copies</option>
+          </select>
+        </label>
+        <label class="toggle-field">
+          <span><strong>Close pinned tabs</strong><small>Include pinned tabs when using Save &amp; close</small></span>
+          <input class="settings-switch" id="close-pinned-input" type="checkbox" role="switch">
+        </label>
+        <label class="toggle-field">
+          <span><strong>Restore in the background</strong><small>Do not switch focus as tabs are reopened</small></span>
+          <input class="settings-switch" id="restore-background-input" type="checkbox" role="switch">
+        </label>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit">Cancel</button>
+          <button class="button primary" value="default" type="submit">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="history-dialog" class="dialog history-dialog">
+      <form method="dialog" id="history-form">
+        <div class="dialog-heading">
+          <div>
+            <h2>History &amp; Backups</h2>
+            <p>Destructive changes are backed up locally on this browser.</p>
+          </div>
+          <button class="icon-button dialog-close" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <div class="dialog-actions">
+          <button class="button quiet" value="cancel" type="submit">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="shared.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
