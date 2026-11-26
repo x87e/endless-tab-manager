@@ -6,6 +6,10 @@
 * Turn hundreds of messy tabs into an actionable to-do list. Save unlimited groups, track viewed tabs, remove duplicates, and reopen one by one.
 * Extension supported on Chromium-based web browsers.
 
+
+<a href="screenshot1.png"><img src="screenshot1.png" alt="UI Preview" width="400"></a>
+
+
 ## About 
 
 Endless Tab Manager is a completely free, lightweight tab and session manager built for heavy researchers, gamers, and multiple tab hoarders! 
@@ -34,8 +38,6 @@ Almost everyone has felt that daunting task of trying to work through seemingly 
 
 • **Export and Import Tab Groups:** Easily save and load tab group sessions to load in any Chromium-based browser that the extension is installed to.
 
-
-<a href="screenshot1.png"><img src="screenshot1.png" alt="UI Preview" width="400"></a>
 
 
 ## Built for Heavy Browsers
