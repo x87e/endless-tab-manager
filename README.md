@@ -50,10 +50,15 @@ Endless Tab Manager is designed around how people actually browse: store large t
 
 
 ## Manual Installation
+
 • Open the web browser **Extensions** menu.
+
 • Enable **Developer Mode** by clicking the toggle switch to on.
-• Click the **Load Unpacked** button, browse to the unzipped extension folder and open it.
+
+• Click the **Load Unpacked** button, browse to the unzipped extension folder "endless-tab-manager" and load it.
+
 • The extension is now installed. 
+
 • Optionally click **Details - Show on Toolbar** for ease of access.
 
 
