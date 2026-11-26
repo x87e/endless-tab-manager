@@ -6,7 +6,7 @@
 * Turn hundreds of messy tabs into an actionable to-do list. Save unlimited groups, track viewed tabs, remove duplicates, and reopen one by one.
 * Extension supported on Chromium-based web browsers.
 
-![UI Preview](https://...)   
+![UI Preview](screenshot1.png)   
 
 ## About 
 
